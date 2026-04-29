@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Squirtle: Bailecito del Amor</title>
+    <style>
+        /* Fondo estilo terminal oscuro con cuadrícula */
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #050a0f;
+            color: #00d9ff;
+            font-family: 'Courier New', Courier, monospace;
+            overflow: hidden;
+            background-image: linear-gradient(rgba(0, 217, 255, 0.05) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(0, 217, 255, 0.05) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        .main-container {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 100vw;
+            height: 100vh;
+        }
+
+        /* --- TEXTO SUPERIOR --- */
+        .titulo-superior {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Fuente más elegante */
+            font-size: 3rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 10px;
+            margin-bottom: 40px;
+            color: #fff;
+            text-shadow: 0 0 10px #00d9ff, 0 0 20px #00d9ff, 0 0 40px #00d9ff;
+            z-index: 30;
+            animation: pulseText 1.5s infinite alternate;
+        }
+
+        /* --- TEXTO INFERIOR --- */
+        .mensaje-inferior {
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 2rem;
+            font-weight: bold;
+            margin-top: 50px;
+            color: #fff;
+            text-shadow: 0 0 10px #ff0077, 0 0 20px #ff0077, 0 0 30px #ff0077;
+            z-index: 30;
+            text-align: center;
+        }
+
+        .corazones-lindos {
+            color: #ff0077;
+            display: inline-block;
+            animation: heartFloat 0.8s infinite alternate;
+            filter: drop-shadow(0 0 5px #ff0077);
+        }
+
+        /* --- EL CORAZÓN WIREFRAME --- */
+        .code-heart {
+            position: absolute;
+            width: 450px;
+            height: 450px;
+            background-color: transparent;
+            transform: rotate(-45deg);
+            border: 3px solid #00d9ff;
+            box-shadow: 0 0 30px #00d9ff, inset 0 0 20px #00d9ff;
+            animation: pulseHeart 2s infinite ease-in-out;
+            z-index: 1;
+        }
+
+        .code-heart::before, .code-heart::after {
+            content: "";
+            position: absolute;
+            width: 450px;
+            height: 450px;
+            background-color: transparent;
+            border-radius: 50%;
+            border: 3px solid #00d9ff;
+            box-shadow: 0 0 20px #00d9ff;
+        }
+
+        .code-heart::before { top: -225px; left: 0; }
+        .code-heart::after { top: 0; left: 225px; }
+
+        /* Estilo de la imagen de Squirtle */
+        .pokemon {
+            position: relative;
+            z-index: 10;
+            width: 280px;
+            filter: drop-shadow(0 0 30px #00d9ff);
+            animation: floatSquirtle 3s infinite ease-in-out;
+        }
+
+        /* Capas de código decorativo */
+        .code-overlay {
+            position: absolute;
+            background: rgba(10, 20, 30, 0.85);
+            border: 1px solid rgba(0, 217, 255, 0.4);
+            padding: 12px;
+            font-size: 11px;
+            z-index: 20;
+            pointer-events: none;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+        }
+        .top-left { top: 30px; left: 30px; }
+        .bottom-right { bottom: 30px; right: 30px; }
+
+        /* --- ANIMACIONES --- */
+        @keyframes floatSquirtle {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-25px); }
+        }
+
+        @keyframes pulseHeart {
+            0%, 100% { transform: rotate(-45deg) scale(1); opacity: 0.6; }
+            50% { transform: rotate(-45deg) scale(1.04); opacity: 1; }
+        }
+
+        @keyframes pulseText {
+            from { transform: scale(1); text-shadow: 0 0 10px #00d9ff; }
+            to { transform: scale(1.02); text-shadow: 0 0 25px #00d9ff, 0 0 45px #00d9ff; }
+        }
+
+        @keyframes heartFloat {
+            from { transform: scale(1); opacity: 0.8; }
+            to { transform: scale(1.3); opacity: 1; }
+        }
+
+        .text-blue { color: #00d9ff; }
+        .text-purple { color: #bd93f9; }
+        .text-yellow { color: #f1fa8c; }
+    </style>
+</head>
+<body>
+
+    <div class="main-container">
+        
+        <div class="titulo-superior">Bailecito del Amor</div>
+
+        <div class="code-overlay top-left">
+            <span class="text-purple">if</span> (target == <span class="text-yellow">"EGSLA"</span>) {<br>
+            &nbsp;&nbsp;love_level = <span class="text-blue">"Infinity"</span>;<br>
+            &nbsp;&nbsp;<span class="text-purple">return</span> dance_mode;<br>
+            }
+        </div>
+
+        <div class="code-heart"></div>
+
+        <img src="https://i.gifer.com/embedded/download/9itR.gif" class="pokemon" alt="Squirtle Dance">
+
+        <div class="mensaje-inferior">
+            Te amo EGSLA <span class="corazones-lindos">♥♥♥</span>
+        </div>
+
+        <div class="code-overlay bottom-right">
+            <span class="text-purple">@stats</span> {<br>
+            &nbsp;&nbsp;happiness: <span class="text-yellow">100%</span>;<br>
+            &nbsp;&nbsp;forever: <span class="text-blue">true</span>;<br>
+            }
+        </div>
+
+    </div>
+
+</body>
+</html>
